@@ -3,7 +3,9 @@
 AI-powered decision analysis for the uncertain. Turn messy choices into structured, reasoned recommendations.
 
 🤔 *"I don't know what to eat."*
+
 💼 *"Should I switch careers?"*
+
 🏠 *"Is now the right time to move?"*
 
 We all face decisions like these — big and small, urgent and slow. Most of the time, we go with gut feel, ask a friend, or get paralyzed by overthinking.
@@ -18,8 +20,6 @@ Two ways to work with it:
 - **Deep analysis** — fill in a structured decision brief (goals, constraints, options, stakeholders, risk tolerance) and fire off a 6-agent pipeline that examines your decision from every angle.
 
 The analysis persists. You can track actual outcomes against recommendations, building a personal decision history over time.
-
----
 
 ## How it works
 
@@ -54,8 +54,6 @@ Analysis runs asynchronously — submit and come back. The detail page shows liv
 ### Outcome tracking
 
 After a decision plays out, record whether it went as expected. Over time, this becomes a personal record of how well your analysis holds up.
-
----
 
 ## Design Philosophy
 
@@ -97,7 +95,6 @@ Every agent output is validated against a Zod schema. This forces the LLM to pro
 
 LLMs occasionally hallucinate, misformat, or skip required fields. The pipeline detects validation failures and retries with a targeted repair prompt, dramatically improving reliability without human intervention.
 
----
 
 ## Architecture
 
@@ -134,7 +131,6 @@ graph TD
 | LLM Provider | Anthropic Claude (configurable) |
 | Streaming | Server-Sent Events |
 
----
 
 ## Getting started
 
@@ -182,7 +178,6 @@ The app works without a key — use the **View Demo** button to see a pre-seeded
 | `npm run db:migrate` | Run Prisma migrations |
 | `npm run db:seed` | Seed database with examples |
 
----
 
 ## Project structure
 
@@ -240,7 +235,6 @@ decision-os/
     └── index.ts
 ```
 
----
 
 ## Contributors
 
@@ -248,27 +242,24 @@ This project was built by **Timotius Devin** with support from multiple AI syste
 
 | Contributor | Version | Role |
 |-------------|---------|------|
-| **Timotius Devin** | — | Product vision, architecture decisions, feature prioritization, quality curation |
+| **Timotius Devin** | _latest_ | Product vision, architecture decisions, feature prioritization, quality curation |
 | **Kimi** | k2.6 | Support for system architecture, component structure, debugging, and code review |
 | **DeepSeek** | V4 Flash | Support for code generation, logic refinement, and implementation |
 | **Qwen** | 3.6 Plus | Support for feature planning, documentation, and schema design |
 
 While AI models accelerated development, all architectural decisions, feature prioritization, and quality assurance were directed by human oversight.
 
----
-
 ## Disclaimer
 
-> ⚠️ **Decision OS uses AI to generate all analysis, recommendations, and memos.** These outputs are probabilistic suggestions based on the information you provide — they are not facts, guarantees, or professional advice.
->
-> **Important considerations:**
-> - The quality of analysis depends entirely on the completeness and accuracy of your input
-> - The confidence score reflects internal consistency of the analysis, not real-world certainty
-> - Always apply your own critical thinking and judgment before acting on any recommendation
-> - For high-stakes decisions (financial, legal, medical, career, or safety-related), consult qualified professionals
-> - AI models may occasionally hallucinate, misinterpret context, or overlook important factors
->
-> **Use Decision OS as a thinking partner, not an oracle.**
+⚠️ **Decision OS uses AI to generate all analysis, recommendations, and memos.** These outputs are probabilistic suggestions based on the information you provide — they are not facts, guarantees, or professional advice.
+**Important considerations:**
+- The quality of analysis depends entirely on the completeness and accuracy of your input
+- The confidence score reflects internal consistency of the analysis, not real-world certainty
+- Always apply your own critical thinking and judgment before acting on any recommendation
+- For high-stakes decisions (financial, legal, medical, career, or safety-related), consult qualified professionals
+- AI models may occasionally hallucinate, misinterpret context, or overlook important factors
+
+**Use Decision OS as a thinking partner, not an oracle.**
 
 ---
 

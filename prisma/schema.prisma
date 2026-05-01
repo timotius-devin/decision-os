@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Decision {
+  id              String   @id @default(uuid())
+  mode            String   @default("advanced")
+  conversation    String?
+  title           String
+  background      String
+  goal            String
+  constraints     String
+  options         String
+  stakeholders    String
+  timeHorizon     String
+  riskTolerance   String
+  currentLeaning  String
+  deadline        String?
+  status          String   @default("draft")
+  confidenceScore Int?
+  finalDecision   String?
+  expectedOutcome String?
+  actualOutcome   String?
+  lessonLearned   String?
+  outcomeRating   String?
+  reviewDate      String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  agentOutputs AgentOutput[]
+}
+
+model AgentOutput {
+  id          String   @id @default(uuid())
+  decisionId  String
+  agentType   String
+  content     String
+  status      String   @default("completed")
+  error       String?
+  tokensInput Int?
+  tokensOutput Int?
+  createdAt   DateTime @default(now())
+
+  decision Decision @relation(fields: [decisionId], references: [id], onDelete: Cascade)
+}
